@@ -37,6 +37,7 @@ HELP = """🤖 راهنمای WINDOWS13BOT
 دستورهای مدیریتی:
 • راهنما
 • وضعیت
+• شناسه من
 • ضد اسپم روشن
 • ضد اسپم خاموش
 • قفل لینک
@@ -118,6 +119,10 @@ if bot:
 
         text = (message.text or "").strip()
         if not text:
+            return
+
+        if text == "شناسه من":
+            await message.reply(f"شناسه شما: {message.sender_id}")
             return
 
         if text in {"راهنما", "وضعیت"}:
