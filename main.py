@@ -120,16 +120,20 @@ if bot:
         if not text:
             return
 
-        response = command_response(text)
-        if response:
-            if text in {"راهنما", "وضعیت"}:
-                await message.reply(response)
-            elif is_admin(message.sender_id):
-                await message.reply(response)
-            else:
-                # Undo unauthorized setting change: command_response is not
-                # called for non-admin users below.
+        if text in {"راهنما", "وضعیت"}:
+            await message.reply(command_response(text))
+            return
+
+        setting_commands = {
+            "ضد اسپم روشن", "ضد اسپم خاموش",
+            "قفل لینک", "بازکردن لینک",
+            "فیلتر فحاشی روشن", "فیلتر فحاشی خاموش",
+        }
+        if text in setting_commands:
+            if not is_admin(message.sender_id):
+                await message.reply("⛔ فقط مدیران تعیین‌شده اجازه تغییر تنظیمات را دارند.")
                 return
+            await message.reply(command_response(text))
             return
 
         violation = moderation_notice(text, message.sender_id)
