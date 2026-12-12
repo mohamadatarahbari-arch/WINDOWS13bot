@@ -1,27 +1,30 @@
 # WINDOWS13 BOT
 
-A Python starter project for a Rubika group moderation bot with a Persian web dashboard.
+ربات مدیریتی فارسی روبیکا با دستورهای داخل گفتگو.
 
-## Current status
+## وضعیت فعلی
 
-- `main.py`: platform-independent text checks (blocked words, links, message-rate detection).
-- `panel.py`: responsive Persian admin dashboard with password-protected login and local moderation settings.
-- The web dashboard is a configuration interface. It does **not** yet receive live Rubika group updates or execute moderation actions.
-- A verified Rubika update adapter and tested moderation methods are still required before live group moderation is enabled.
+- دریافت پیام متنی با کتابخانه `rubika-bot-api`.
+- دستورهای فارسی `راهنما` و `وضعیت`.
+- روشن/خاموش کردن تنظیمات ضداسپم و فیلتر لینک توسط شناسه‌های مجاز.
+- تشخیص اولیه لینک و پیام‌های پیاپی و ارسال هشدار.
+- تنظیمات در فایل محلی `bot_config.json` ذخیره می‌شوند.
 
-## Run locally
+## اجرای ربات
 
-1. Use Python 3.10 or newer.
-2. Install dependencies: `pip install -r requirements.txt`.
-3. Set private environment variables:
-   - `PANEL_PASSWORD`: a strong password for the dashboard.
-   - `PANEL_SECRET_KEY`: a long random secret used to protect sessions.
-   - `RUBIKA_BOT_TOKEN`: the bot token, once the Rubika adapter is implemented.
-4. Start the dashboard: `python panel.py`.
-5. Open `http://localhost:8080`.
+نیازمند Python 3.10+ است.
 
-On a hosting provider, set the same values in its private Environment Variables/Secrets section. Do not put secrets in source files or commit them to GitHub.
+1. نصب: `pip install -r requirements.txt`
+2. متغیرهای خصوصی محیط اجرا:
+   - `RUBIKA_BOT_TOKEN`: توکن ربات (هرگز در GitHub قرار ندهید).
+   - `ADMIN_IDS`: شناسه عددی/متنی مدیران مجاز، جداشده با کاما.
+   - `ALLOWED_GROUP_IDS`: (اختیاری) شناسه گروه‌های مجاز، جداشده با کاما.
+3. اجرا: `python main.py`
 
-## Next development step
+## محدودیت مهم
 
-Implement and test the Rubika update handler and verify the library's group-message and moderation method support before enabling automatic message removal or member restrictions.
+این نسخه یک پایه قابل آزمایش برای دستورهای فارسی است، نه یک گارد کامل آماده تولید. هشدار لینک/اسپم فعلاً پیام را حذف نمی‌کند. حذف پیام، سکوت، اخراج، تشخیص نقش مدیر گروه و رویداد عضویت/خوشامدگویی باید با متدها و مجوزهای دقیق نسخه API نصب‌شده جداگانه پیاده‌سازی و در گروه آزمایشی بررسی شوند. فرمان‌های تغییر تنظیمات فقط برای شناسه‌های موجود در `ADMIN_IDS` فعال‌اند.
+
+## امنیت
+
+توکن را در Environment Variables/Secrets میزبان قرار دهید. اگر قبلاً توکنی را در پیام یا مخزن عمومی منتشر کرده‌اید، آن را از BotFather لغو و توکن تازه بسازید.
