@@ -27,7 +27,7 @@ DEFAULT_CONFIG = {
     "bad_words": True,
     "welcome": False,
 }
-LINK_RE = re.compile(r"(https?://|www\\.|rubika\\.ir/|t\\.me/)", re.IGNORECASE)
+LINK_RE = re.compile(r"(https?://|www\.|rubika\.ir/|t\.me/)", re.IGNORECASE)
 SPAM_WINDOW = 10
 SPAM_LIMIT = 5
 recent_messages = defaultdict(deque)
